@@ -44,10 +44,7 @@ DATA		:=	data
 INCLUDES	:=	include
 #ROMFS	:=	romfs
 APP_VERSION	:=	2.4.5
-
-ifeq ($(RELEASE),)
-	APP_VERSION	:=	$(APP_VERSION)-$(shell git describe --dirty --always)
-endif
+APP_VERSION :=	$(APP_VERSION)-$(shell git rev-parse --short=7 HEAD)
 
 #---------------------------------------------------------------------------------
 # options for code generation
